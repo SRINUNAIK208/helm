@@ -1,0 +1,45 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: catalogue
+  namespace: roboshop
+  labels:
+    component: catalogue
+    project: roboshop
+    env: dev
+data:
+  MONGO: "true" 
+  MONGO_URL: "mongodb://mongodb:27017/catalogue"
+
+---
+    
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalogue
+  namespace: roboshop
+  labels:
+    component: catalogue
+    project: roboshop
+    env: dev
+spec:
+  replicas: {{ .Values.deployment.replicas }}
+  selector:
+    matchLabels:
+      component: catalogue
+      project: roboshop
+      env: dev
+  template:
+    metadata:
+      labels:
+        component: catalogue
+        project: roboshop
+        env: dev
+    spec:
+      containers:
+        - name: catalogue
+          image: srinunaik208/catalogue:v1
+          envFrom:
+            - configMapRef:
+                name: catalogue
+

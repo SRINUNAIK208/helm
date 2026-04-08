@@ -1,0 +1,18 @@
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: deployement-service
+  labels:
+    project: roboshop
+    dev: env
+spec:
+ selector:
+  project: roboshop
+  dev: env
+ ports:
+  - protocol: TCP
+    port: 80
+    targetPort: {{ .Values.service.targetPort }}
+
+ 
